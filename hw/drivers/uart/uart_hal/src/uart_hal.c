@@ -40,6 +40,20 @@ uart_hal_dev_set_id(struct uart_dev *dev, int id)
     dev->ud_priv = (void *)((intptr_t)(id + 1));
 }
 
+int uart_hal_transmit(struct uart_dev *dev, const uint8_t *data, int len)
+{
+    assert(dev);
+    assert(dev->ud_priv);
+
+    int uart_id = uart_hal_dev_get_id(dev);
+
+    for (int i = 0; i < len; i++) {
+        hal_uart_blocking_tx(uart_id, data[i]);
+    }
+
+    return OS_OK;
+}
+
 static void
 uart_hal_start_tx(struct uart_dev *dev)
 {

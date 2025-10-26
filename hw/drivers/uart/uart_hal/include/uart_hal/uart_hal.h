@@ -26,6 +26,7 @@ extern "C" {
 
 struct os_dev;
 int uart_hal_init(struct os_dev *, void *);
+int uart_hal_transmit(struct uart_dev *dev, const uint8_t *data, int len);
 
 #ifdef __cplusplus
 }
